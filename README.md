@@ -62,7 +62,24 @@ All experiments ingest the official **VeReMi NextGen v1.0.0** archives from [Zen
 
 ![Benchmark Comparison](figures/fig2_benchmark_comparison.png)
 
-### 2. Controlled Ablation Study & Training Dynamics
+### 2. Statistical Significance Tests (Paired $t$-Test + Holm–Bonferroni)
+
+From `results/statistical_tests.csv` (3 independent training seeds, 16-class Macro-F1):
+
+| Contrast | $\Delta$ Macro-F1 | Paired $t$ | Raw $p$ | Holm Adj. $p$ | Cohen's $d$ | Significant ($\alpha=0.05$) |
+|---|---:|---:|---:|---:|---:|:---:|
+| `PI-TAN vs MLP` | +0.1892 | 82.1200 | 0.0001 | 0.0015 | 47.41 | **Yes** |
+| `PI-TAN vs Random Forest` | +0.0467 | 55.2965 | 0.0003 | 0.0029 | 31.93 | **Yes** |
+| `PI-TAN vs GRU` | +0.0532 | 15.6786 | 0.0040 | 0.0323 | 9.05 | **Yes** |
+| `PI-TAN vs LightGBM` | +0.0166 | 10.0133 | 0.0098 | 0.0688 | 5.78 | No |
+| `PI-TAN vs LSTM` | +0.0533 | 9.0101 | 0.0121 | 0.0726 | 5.20 | No |
+| `PI-TAN vs BiGRU+Attn` | +0.0155 | 2.1744 | 0.1617 | 0.1617 | 1.26 | No |
+| `PI-TAN vs BiLSTM` | +0.0257 | 4.4368 | 0.0472 | 0.2362 | 2.56 | No |
+| `PI-TAN vs XGBoost` | +0.0043 | 2.5725 | 0.1237 | 0.2474 | 1.49 | No |
+| `PI-TAN vs BiGRU` | +0.0246 | 2.8690 | 0.1031 | 0.3092 | 1.66 | No |
+| `PI-TAN vs Transformer` | -0.0091 | -2.9098 | 0.1006 | 0.4024 | -1.68 | No |
+
+### 3. Controlled Ablation Study & Training Dynamics
 
 | Variant | Accuracy | Macro-F1 | Weighted-F1 | MCC |
 |---|---:|---:|---:|---:|
@@ -76,7 +93,7 @@ All experiments ingest the official **VeReMi NextGen v1.0.0** archives from [Zen
 ![Ablation Study](figures/fig3_ablation_study.png)
 ![Training Dynamics](figures/fig4_training_dynamics.png)
 
-### 3. Computational Complexity & Batch-1 Latency (NVIDIA Tesla T4)
+### 4. Computational Complexity & Batch-1 Latency (NVIDIA Tesla T4)
 
 Measured with `batch_size = 1`, `50` warm-up iterations, `300` timed runs, and `torch.cuda.synchronize()`:
 
@@ -88,6 +105,21 @@ Measured with `batch_size = 1`, `50` warm-up iterations, `300` timed runs, and `
 | **Proposed PI-TAN** | **235,734** | **0.899** | **1.0121** | **0.9827** | **1.1036** | **1.2327** | **988.0** |
 
 ![Confusion Matrix and Latency](figures/fig5_confusion_and_latency.png)
+
+### 5. State-of-the-Art (SOTA) Literature Comparison
+
+Separates **reproduced evaluations** on the official 2026 VeReMi NextGen CAM benchmark from **literature-reported** values on legacy DSRC/VNDN datasets:
+
+| Study | Year | Dataset | Task | Method | Reproduced / Reported Metric |
+|---|---:|---|---|---|---|
+| So et al. | 2018 | VeReMi (DSRC) | Multi-class | Plausibility + ML | Literature (legacy DSRC) |
+| Kan et al. | 2019 | Platoon sim. | Binary | Edge hybrid ML | Literature (platoon-specific) |
+| Gyawali et al. | 2020 | VeReMi Ext. | Multi-class | RF + reputation | Reproduced RF: 0.6485 Macro-F1 |
+| Yu et al. | 2022 | VeReMi sim. | Binary | LSTM time-series | Reproduced LSTM: 0.6419 Macro-F1 |
+| Youness et al. | 2025 | VeReMi Ext. | Multi-class | VeMisNet BiLSTM | Reproduced BiLSTM: 0.6695 Macro-F1 |
+| Hermann et al. | 2025 | VeReMi NextGen | Binary | HPO trust (CaTCH) | Literature (trust threshold) |
+| Aldahlan | 2026 | VNDN sim. | Binary | Fuzzy + Attn-BiLSTM | Literature (NDN domain) |
+| **Proposed PI-TAN** | **2026** | **VeReMi NextGen** | **Binary & 16-class** | **Bi-GRU + 4H-Attn + Phys** | **Reproduced: 0.8488 Bin-F1 / 0.6952 Macro-F1** |
 
 ---
 
