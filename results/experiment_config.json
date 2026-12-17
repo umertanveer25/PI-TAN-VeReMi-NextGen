@@ -1,0 +1,24 @@
+{
+  "dataset": "VeReMi NextGen (Zenodo 19665762)",
+  "window_size": 10,
+  "num_features": 14,
+  "num_classes_multiclass": 16,
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "batch_size": 512,
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "max_epochs": 30,
+  "early_stopping_patience": 7,
+  "gru_hidden_dim": 64,
+  "gru_layers": 2,
+  "attention_heads": 4,
+  "focal_gamma": 2.0,
+  "lambda_phys": 0.15,
+  "device": "cuda",
+  "gpu_name": "Tesla T4"
+}

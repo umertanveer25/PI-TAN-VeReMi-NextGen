@@ -1,0 +1,15 @@
+feature,unit,expression,source_attribute
+dx,m,delta_x_k = x_k - x_{k-1},sender.pos[0]
+dy,m,delta_y_k = y_k - y_{k-1},sender.pos[1]
+dt,s,"max((t_k - t_{k-1})*1e-9, 0.05)",sendTime
+msg_delay,s,"max((rcvTime - sendTime)*1e-9, 0)","rcvTime, sendTime"
+spd,m/s,Reported CAM speed,sender.spd
+v_est,m/s,sqrt(dx^2 + dy^2) / dt,derived
+acl,m/s^2,Reported signed longitudinal acceleration,sender.acl
+a_est,m/s^2,(spd_k - spd_{k-1}) / dt,derived
+j_est,m/s^3,(a_est_k - a_est_{k-1}) / dt,derived
+sin_hed,1,sin(deg2rad(hed)),sender.hed
+cos_hed,1,cos(deg2rad(hed)),sender.hed
+hed_rate,rad/s,"atan2(sin(d_hed), cos(d_hed)) / dt",derived
+res_pv,1,|v_est - spd| / 30.0,derived
+pos_noise_norm,m,sqrt(pos_noise_x^2 + pos_noise_y^2),sender.pos_noise
