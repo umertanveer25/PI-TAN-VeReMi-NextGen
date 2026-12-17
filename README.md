@@ -1,5 +1,7 @@
 # Physics-Informed Temporal Attention Networks (PI-TAN) for Multi-Class Vehicular Misbehavior Detection
 
+[![CI](https://github.com/umertanveer25/PI-TAN-VeReMi-NextGen/actions/workflows/verify-artifacts.yml/badge.svg)](https://github.com/umertanveer25/PI-TAN-VeReMi-NextGen/actions/workflows/verify-artifacts.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 [![Dataset](https://img.shields.io/badge/Dataset-VeReMi%20NextGen%20(Zenodo%2019665762)-2ea44f?style=flat-square)](https://zenodo.org/records/19665762)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x%20%7C%20CUDA%20T4-ee4c2c?style=flat-square)](https://pytorch.org/)
 [![Task](https://img.shields.io/badge/Task-Binary%20%26%2016--Class%20CAM%20MDS-1f6feb?style=flat-square)](#key-results)
